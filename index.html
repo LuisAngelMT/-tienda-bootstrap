@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <!-- ====== HEAD: Metadatos, título, Bootstrap CSS y estilos propios ======= -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- viewport es CLAVE para que Bootstrap sea responsivo en celulares -->
+  <title>SubliArte El Alto | Bootstrap 5</title>
+  <!-- =======BOOTSTRAP CSS: Se carga desde CDN (internet)= servidor externo que nos da el archivo listo para usar=== -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons: íconos de Bootstrap (bi-whatsapp, bi-star, etc.) -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+  <!-- Google Fonts: fuente Poppins para el sitio -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- ==== Estilos adicionales que Bootstrap local  ====== -->
+   <link rel="stylesheet" href="css/bootstrap.min.css">
+ <link rel="stylesheet" href="style.css">
+  <!-- Favicon: Ícono en la pestaña del navegador -->
+  <link rel="icon" href="img/CodePixcel.ico" type="image/x-icon">
+</head>
+<body>
+
+  <!-- ========NAVBAR: Barra de navegación de Bootstrap - navbar-expand-lg: Se expande en pantallas grandes (lg)En pantallas pequeñas muestra el botón "hamburguesa"====== -->
+  <nav class="navbar navbar-expand-lg sticky-top" style="background-color: var(--rojo);">
+    <!-- sticky-top: Se queda fija al hacer scroll (Bootstrap) -->
+    <!-- container: Limita el ancho y centra el contenido -->
+    <div class="container">
+      <!-- LOGO / NOMBRE del negocio -->
+      <!-- navbar-brand: Clase Bootstrap para el logo/nombre -->
+      <a class="navbar-brand" href="#inicio">
+        <img src="img/CodePixcel.ico" alt="Logo SubliArte" width="35" height="35" class="d-inline-block align-middle me-2">SubliArte El Alto
+        <!-- me-2: margin-end (derecha) de 2 unidades = Bootstrap spacing -->
+      </a>
+      <!-- BOTÓN HAMBURGUESA para celulares -->
+      <!-- data-bs-toggle y data-bs-target: conectan el botón con el menú -->
+      <button class="navbar-toggler border-white" type="button"
+              data-bs-toggle="collapse" data-bs-target="#menuNav"
+              aria-controls="menuNav" aria-expanded="false" aria-label="Abrir menú">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <!-- MENÚ COLAPSABLE: se oculta en móviles, se muestra al pulsar hamburguesa -->
+      <!-- collapse navbar-collapse: clases Bootstrap para colapsar el menú -->
+      <div class="collapse navbar-collapse" id="menuNav">
+        <!-- ms-auto: margin-start auto = empuja el menú a la derecha -->
+        <ul class="navbar-nav ms-auto gap-1">
+          <!-- nav-item + nav-link: clases Bootstrap para links de navegación -->
+          <li class="nav-item"><a class="nav-link" href="#inicio"><i class="bi bi-house me-1"></i>Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="#nosotros"><i class="bi bi-people me-1"></i>Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link" href="#servicios"><i class="bi bi-gear me-1"></i>Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="#productos"><i class="bi bi-bag me-1"></i>Catálogo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#horario"><i class="bi bi-clock me-1"></i>Horario</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contacto"><i class="bi bi-telephone me-1"></i>Contacto</a></li>
+        </ul>
+      </div>
+      <!-- FIN MENÚ COLAPSABLE -->
+    </div>
+  </nav>
+  <!-- FIN NAVBAR -->
+
+
+  <!-- ======= CARRUSEL (CAROUSEL): Componente Bootstrap para slides================= -->
+  <section id="inicio">
+    <!-- carousel: Componente de Bootstrap para slider de imágenes  -->
+    <!-- data-bs-ride="carousel": Inicia automáticamente            -->
+    <div id="carruselHero" class="carousel slide" data-bs-ride="carousel">
+
+      <!-- INDICADORES: Puntos pequeños abajo del carrusel -->
+      <div class="carousel-indicators">
+        <!-- data-bs-slide-to indica a cuál slide va cada punto -->
+        <button type="button" data-bs-target="#carruselHero" data-bs-slide-to="0"
+                class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#carruselHero" data-bs-slide-to="1"
+                aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#carruselHero" data-bs-slide-to="2"
+                aria-label="Slide 3"></button>
+      </div>
+
+      <!-- SLIDES: Las diapositivas del carrusel -->
+      <div class="carousel-inner">
+        <!-- carousel-item active: El primer slide debe tener "active" -->
+        <div class="carousel-item active" data-bs-interval="4000">
+          <!-- data-bs-interval: Tiempo en ms antes de pasar al siguiente -->
+          <div class="hero-slide" style="background-color: #1a1a2e;">
+            <div class="hero-overlay">
+              <div class="container text-white text-center">
+                <p class="text-warning fw-bold fs-5 mb-2">
+                  <!-- fw-bold = font-weight bold | fs-5 = font-size 5 | mb-2 = margin-bottom -->
+                  El Alto, Bolivia
+                </p>
+                <h1 class="display-3 fw-bold mb-3">SubliArte El Alto</h1>
+                <!-- display-3: Título gigante de Bootstrap -->
+                <p class="lead mb-4">Sublimación de alta calidad · Diseño · Personalización</p>
+                <!-- lead: Párrafo destacado de Bootstrap -->
+                <a href="#productos" class="btn btn-naranja btn-lg me-2">
+                  <i class="bi bi-grid me-1"></i> Ver Catálogo
+                </a>
+                <a href="#contacto" class="btn btn-outline-light btn-lg">
+                  <i class="bi bi-chat-dots me-1"></i> Pedir ahora
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 2 -->
+        <div class="carousel-item" data-bs-interval="4000">
+          <div class="hero-slide" style="background-color: #2c1810;">
+            <div class="hero-overlay">
+              <div class="container text-white text-center">
+                <p class="text-warning fw-bold fs-5 mb-2">
+                  Productos estrella
+                </p>
+                <h1 class="display-3 fw-bold mb-3">Tazas y Accesorios</h1>
+                <p class="lead mb-4">Personaliza tazas, tomatodos, cojines, puzzles y más</p>
+                <a href="#productos" class="btn btn-rojo btn-lg">
+                  <i class="bi bi-arrow-right-circle me-1"></i> Ver productos
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SLIDE 3 -->
+        <div class="carousel-item" data-bs-interval="4000">
+          <div class="hero-slide" style="background-color: #0d2137;">
+            <div class="hero-overlay">
+              <div class="container text-white text-center">
+                <p class="text-warning fw-bold fs-5 mb-2">
+                  Diseño profesional
+                </p>
+                <h1 class="display-3 fw-bold mb-3">Diseño + Sublimación</h1>
+                <p class="lead mb-4">Creamos tu logo, vectorizamos imágenes y sublimamos tu pedido</p>
+                <a href="#contacto" class="btn btn-naranja btn-lg">
+                  <i class="bi bi-send me-1"></i> Solicitar diseño
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <!-- FIN CAROUSEL-INNER -->
+
+      <!-- BOTONES ANTERIOR / SIGUIENTE del carrusel -->
+      <button class="carousel-control-prev" type="button"
+              data-bs-target="#carruselHero" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Anterior</span>
+        <!-- visually-hidden: oculto visualmente pero leído por lectores de pantalla -->
+      </button>
+      <button class="carousel-control-next" type="button"
+              data-bs-target="#carruselHero" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Siguiente</span>
+      </button>
+
+    </div>
+    <!-- FIN CAROUSEL -->
+  </section>
+  <!-- FIN SECCIÓN INICIO -->
+
+
+  <!-- ======= SECCIÓN NOSOTROS: Presentación, Visión, Misión - py-5: padding-y (arriba y abajo) 5 unidades = Bootstrap ========= -->
+  <section id="nosotros" class="py-5">
+    <div class="container">
+
+      <!-- TÍTULO DE SECCIÓN -->
+      <div class="text-center mb-5">
+        <!-- text-center: centra el texto | mb-5: margin-bottom grande -->
+        <h2 class="fw-bold titulo-linea">¿Quiénes somos?</h2>
+        <p class="text-secondary mt-3">Más de 5 años sublimando ideas en El Alto</p>
+        <!-- text-secondary: color gris de Bootstrap -->
+      </div>
+
+      <!-- GRID DE DOS COLUMNAS: Texto + imagen (simulada con color) -->
+      <!-- row: fila del grid de Bootstrap -->
+      <!-- align-items-center: alinea verticalmente al centro -->
+      <div class="row align-items-center g-4">
+        <!-- g-4: gap (espacio) entre columnas = 4 unidades -->
+
+        <!-- COLUMNA IZQUIERDA: Texto de presentación -->
+        <!-- col-lg-6: En pantallas grandes ocupa 6 de 12 columnas = 50% -->
+        <!-- col-12: En móviles ocupa 12 de 12 = 100% (toda la fila) -->
+        <div class="col-12 col-lg-6">
+          <h3 class="fw-bold mb-3" style="color: var(--rojo);">SubliArte EL Alto</h3>
+          <p class="text-secondary lh-lg">
+            <!-- lh-lg: line-height grande (interlineado amplio) -->
+            Somos una empresa paceña especializada en <strong>sublimación y personalización</strong>
+            de productos. Atendemos en la zona <strong>Calle Litoral, Zona Alto Lima, Ciudad de El Alto</strong>, trabajando con
+            empresas, colegios, equipos deportivos y clientes particulares.
+          </p>
+          <p class="text-secondary lh-lg">
+            Contamos con equipos modernos de sublimación y un equipo de diseñadores gráficos
+            listos para dar vida a tus ideas con la mejor calidad del mercado paceño.
+          </p>
+          <!-- Botón de acción -->
+          <a href="#contacto" class="btn btn-rojo mt-2">
+            <i class="bi bi-whatsapp me-2"></i>Escríbenos por WhatsApp
+          </a>
+        </div>
+
+        <!-- COLUMNA DERECHA: Visión y Misión en tarjetas -->
+        <div class="col-12 col-lg-6">
+
+          <!-- CARD de Misión -->
+          <!-- card: componente de Bootstrap para tarjetas -->
+          <!-- mb-3: margin-bottom = separación entre tarjetas -->
+          <div class="card border-0 shadow-sm mb-3 borde-rojo ps-0">
+            <!-- shadow-sm: sombra pequeña de Bootstrap -->
+            <!-- ps-0: padding-start = 0 (quitamos relleno izquierdo) -->
+            <div class="card-body ps-4">
+              <!-- card-body: área de contenido de la tarjeta -->
+              <h5 class="card-title fw-bold text-rojo">
+                <i class="bi bi-bullseye me-2"></i>Misión
+              </h5>
+              <p class="card-text text-secondary">
+                <!-- card-text: texto estándar dentro de una card -->
+                Brindar productos de sublimación de alta calidad con diseños creativos,
+                atendiendo cada pedido con puntualidad y al mejor precio del mercado paceño.
+              </p>
+            </div>
+          </div>
+
+          <!-- CARD de Visión -->
+          <div class="card border-0 shadow-sm borde-rojo ps-0">
+            <div class="card-body ps-4">
+              <h5 class="card-title fw-bold text-rojo">
+                <i class="bi bi-eye me-2"></i>Visión
+              </h5>
+              <p class="card-text text-secondary">
+                Ser la tienda de sublimación de referencia en El Alto, reconocida por calidad,
+                diseño creativo y capacidad de personalizar cualquier producto.
+              </p>
+            </div>
+          </div>
+        </div>
+        <!-- FIN COL DERECHA -->
+      </div>
+      <!-- FIN ROW -->
+    </div>
+  </section>
+  <!-- FIN SECCIÓN NOSOTROS -->
+
+
+  <!-- =======SECCIÓN SERVICIOS: Lista de servicios como chips + iconos========= -->
+  <section id="servicios" class="py-5 bg-gris">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <h2 class="fw-bold titulo-linea">Nuestros Servicios</h2>
+        <p class="text-secondary mt-3">Todo lo que necesitas en un solo lugar</p>
+      </div>
+
+      <!-- ROW de tarjetas de servicio con iconos -->
+      <!-- row-cols-1: 1 columna en móvil -->
+      <!-- row-cols-sm-2: 2 columnas en pantallas sm y superiores -->
+      <!-- row-cols-md-3: 3 columnas en pantallas md y superiores -->
+      <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4 mb-5">
+
+        <!-- Cada col es una columna del grid de Bootstrap -->
+        <div class="col">
+          <!-- card h-100: tarjeta que ocupa el 100% de la altura de su columna -->
+          <div class="card h-100 border-0 shadow-sm text-center p-3">
+            <!-- p-3: padding de 3 unidades en todos los lados -->
+            <div class="card-body">
+              <i class="bi bi-printer-fill fs-1 text-rojo mb-3 d-block"></i>
+              <!-- fs-1: font-size 1 (el más grande) | d-block: display block -->
+              <h5 class="card-title fw-bold">Sublimación a pedido</h5>
+              <p class="card-text text-secondary small">
+                <!-- small: texto más pequeño de Bootstrap -->
+                Personalizamos cualquier producto con tu diseño. Pedidos individuales y en cantidad.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm text-center p-3">
+            <div class="card-body">
+              <i class="bi bi-vector-pen fs-1 text-rojo mb-3 d-block"></i>
+              <h5 class="card-title fw-bold">Diseño gráfico</h5>
+              <p class="card-text text-secondary small">
+                Creamos diseños originales para tu producto, empresa, evento o colegio.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm text-center p-3">
+            <div class="card-body">
+              <i class="bi bi-bezier2 fs-1 text-rojo mb-3 d-block"></i>
+              <h5 class="card-title fw-bold">Creación de logos</h5>
+              <p class="card-text text-secondary small">
+                Diseñamos tu logotipo desde cero con identidad profesional para tu negocio.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm text-center p-3">
+            <div class="card-body">
+              <i class="bi bi-image fs-1 text-rojo mb-3 d-block"></i>
+              <h5 class="card-title fw-bold">Vectorizado de logos</h5>
+              <p class="card-text text-secondary small">
+                Convertimos tu logo o imagen a formato vectorial (SVG, AI) de alta calidad.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm text-center p-3">
+            <div class="card-body">
+              <i class="bi bi-file-earmark-image fs-1 text-rojo mb-3 d-block"></i>
+              <h5 class="card-title fw-bold">Venta de plantillas</h5>
+              <p class="card-text text-secondary small">
+                Plantillas listas para sublimar: tazas, poleras, gorras, cojines y más.
+              </p>
+            </div>
+          </div>
+        </div>
+        <div class="col">
+          <div class="card h-100 border-0 shadow-sm text-center p-3">
+            <div class="card-body">
+              <i class="bi bi-newspaper fs-1 text-rojo mb-3 d-block"></i>
+              <h5 class="card-title fw-bold">Impresiones</h5>
+              <p class="card-text text-secondary small">
+                Impresiones en papel fotográfico, adhesivos, banners y material publicitario.
+              </p>
+            </div>
+          </div>
+        </div>
+
+      </div>
+      <!-- FIN ROW SERVICIOS -->
+
+      <!-- LISTA de servicios adicionales como chips/badges -->
+      <div class="text-center">
+        <h5 class="fw-bold mb-3">Y mucho más:</h5>
+        <!-- ul con list-inline: lista horizontal de Bootstrap -->
+        <ul class="list-inline">
+          <!-- list-inline-item: item horizontal de la lista -->
+          <li class="list-inline-item"><span class="chip-servicio">Pedidos corporativos</span></li>
+          <li class="list-inline-item"><span class="chip-servicio">Colegios y universidades</span></li>
+          <li class="list-inline-item"><span class="chip-servicio">Equipos deportivos</span></li>
+          <li class="list-inline-item"><span class="chip-servicio">Regalos personalizados</span></li>
+          <li class="list-inline-item"><span class="chip-servicio">Etiquetas y adhesivos</span></li>
+        </ul>
+      </div>
+
+    </div>
+  </section>
+  <!-- FIN SECCIÓN SERVICIOS -->
+
+  <!-- ======== SECCIÓN CATÁLOGO DE PRODUCTOS: Tarjetas con pestañas - Bootstrap Tabs: muestra/oculta contenido por categoría========== -->
+  <section id="productos" class="py-5 bg-gris">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <h2 class="fw-bold titulo-linea">Catálogo de Productos</h2>
+        <p class="text-secondary mt-3">Selecciona una categoría para ver los productos</p>
+      </div>
+
+      <!-- NAV TABS: Pestañas de Bootstrap para filtrar por categoría -->
+      <!-- nav nav-tabs: Clases Bootstrap para pestañas -->
+      <!-- justify-content-center: Centra las pestañas (Flexbox Bootstrap) -->
+      <ul class="nav nav-tabs justify-content-center mb-0 flex-wrap" id="tabProductos">
+        <!-- nav-item: cada pestaña -->
+        <!-- nav-link active: la pestaña activa/seleccionada -->
+        <!-- data-bs-toggle="tab" + data-bs-target: conecta la pestaña con el contenido -->
+        <li class="nav-item">
+          <button class="nav-link active fw-bold text-rojo" data-bs-toggle="tab" data-bs-target="#tazas">
+            Tazas
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link fw-bold text-rojo" data-bs-toggle="tab" data-bs-target="#poleras">
+            Poleras
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link fw-bold text-rojo" data-bs-toggle="tab" data-bs-target="#gorras">
+            Gorras
+          </button>
+        </li>
+        <li class="nav-item">
+          <button class="nav-link fw-bold text-rojo" data-bs-toggle="tab" data-bs-target="#accesorios">
+            Accesorios
+          </button>
+        </li>
+      </ul>
+
+      <!-- TAB CONTENT: Contenido de cada pestaña -->
+      <div class="tab-content" id="tabProductosContent">
+
+        <!-- ====================== PESTAÑA TAZAS ====================== -->
+        <!-- tab-pane: Contenido de una pestaña -->
+        <!-- active show: Visible por defecto -->
+        <div class="tab-pane fade show active" id="tazas">
+
+          <!-- ROW de tarjetas: grid responsivo de Bootstrap -->
+          <!-- row-cols-1: 1 columna en móvil -->
+          <!-- row-cols-sm-2: 2 columnas en pantallas pequeñas -->
+          <!-- row-cols-md-3: 3 columnas en pantallas medianas -->
+          <!-- row-cols-lg-4: 4 columnas en pantallas grandes -->
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+
+            <!-- TARJETA de producto -->
+            <div class="col">
+              <!-- card card-producto: Bootstrap + nuestro estilo personalizado -->
+              <div class="card card-producto h-100">
+                <!-- card-img-top: Imagen en la parte superior de la tarjeta -->
+                <img src="img/taza11oznormal.gif" class="card-img-top"
+                     alt="Taza clásica 11oz sublimada con diseño personalizado">
+                <div class="card-body d-flex flex-column">
+                  <div class="badge badge-codigo align-self-start mb-2">Cod: TAZ-01</div>
+                  <!-- d-flex flex-column: Flexbox vertical para alinear el botón abajo -->
+                  <h6 class="card-title fw-bold">Taza Clásica 11oz</h6>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    <!-- flex-grow-1: Ocupa el espacio disponible, empuja el botón abajo -->
+                    Taza blanca estándar. Apta para microondas. Tu foto o diseño.
+                  </p>
+                  <p class="precio-tag mt-2">Bs. 35</p>
+                  <a href="https://wa.me/59179100015?text=Hola%20SubliArte%2C%20me%20interesa%20la%20Taza%20Cl%C3%A1sica%2011oz%20con%20c%C3%B3digo%20TAZ-01" target="_blank" class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp me-1"></i>Pedir
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card card-producto h-100">
+                <img src="img/tazamagica.gif" class="card-img-top"
+                     alt="Taza mágica que cambia de color al añadir bebida caliente">
+                <div class="card-body d-flex flex-column">
+                  <div class="badge badge-codigo align-self-start mb-2">Cod: TAZ-02</div>
+                  <h6 class="card-title fw-bold">Taza Mágica</h6>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    El diseño aparece con el calor. Efecto sorpresa garantizado.
+                  </p>
+                  <p class="precio-tag mt-2">Bs. 55</p>
+                  <a href="https://wa.me/59179100015?text=Hola%20SubliArte%2C%20me%20interesa%20la%20Taza%20M%C3%A1gica%20con%20c%C3%B3digo%20TAZ-02" target="_blank" class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp me-1"></i>Pedir
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card card-producto h-100">
+                <img src="img/tazacorazonada.gif" class="card-img-top"
+                     alt="Taza con asa en forma de corazón sublimada">
+                <div class="card-body d-flex flex-column">
+                  <div class="badge badge-codigo align-self-start mb-2">Cod: TAZ-03</div>
+                  <h6 class="card-title fw-bold">Taza Corazón</h6>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    Asa en forma de corazón. Ideal para regalos y San Valentín.
+                  </p>
+                  <p class="precio-tag mt-2">Bs. 50</p>
+                  <a href="https://wa.me/59179100015?text=Hola%20SubliArte%2C%20me%20interesa%20la%20Taza%20Coraz%C3%B3n%20con%20c%C3%B3digo%20TAZ-03" target="_blank" class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp me-1"></i>Pedir
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card card-producto h-100">
+                <img src="img/tazaconica120z.gif" class="card-img-top"
+                     alt="Taza Conica Normal 12 oz sublimada">
+                <div class="card-body d-flex flex-column">
+                  <div class="badge badge-codigo align-self-start mb-2">Cod: TAZ-04</div>
+                  <h6 class="card-title fw-bold">Taza Conica Normal</h6>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    Taza Conica normal 12 OZ - Diseño personalizado exterior.
+                  </p>
+                  <p class="precio-tag mt-2">Bs. 60</p>
+                  <a href="https://wa.me/59179100015?text=Hola%20SubliArte%2C%20me%20interesa%20la%20Taza%20Conica%20Normal%20con%20c%C3%B3digo%20TAZ-04" target="_blank" class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp me-1"></i>Pedir
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+          <!-- FIN ROW TAZAS -->
+        </div>
+        <!-- FIN TAB TAZAS -->
+
+
+        <!-- ====================== PESTAÑA POLERAS ====================== -->
+        <div class="tab-pane fade" id="poleras">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+
+            <div class="col">
+              <div class="card card-producto h-100">
+                <img src="img/polera-blanca.gif" class="card-img-top"
+                     alt="Polera blanca de poliéster con sublimación al frente">
+                <div class="card-body d-flex flex-column">
+                  <div class="badge badge-codigo align-self-start mb-2">Cod: POL-01</div>
+                  <h6 class="card-title fw-bold">Polera Blanca</h6>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    100% poliéster. Sublimación al frente. Tallas S al XL.
+                  </p>
+                  <p class="precio-tag mt-2">Bs. 65</p>
+                  <a href="https://wa.me/59179100015?text=Hola%20SubliArte%2C%20me%20interesa%20la%20Polera%20Blanca%20con%20c%C3%B3digo%20POL-01" target="_blank" class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp me-1"></i>Pedir
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card card-producto h-100">
+                <img src="img/polera-manga-color.gif" class="card-img-top"
+                     alt="Polera con manga de color la tela frente y espalda">
+                <div class="card-body d-flex flex-column">
+                  <div class="badge badge-codigo align-self-start mb-2">Cod: POL-02</div>
+                  <h6 class="card-title fw-bold">Polera con manga de color</h6>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    Diseño en toda la prenda, frente y espalda. Gran impacto visual.
+                  </p>
+                  <p class="precio-tag mt-2">Bs. 75</p>
+                  <a href="https://wa.me/59179100015?text=Hola%20SubliArte%2C%20me%20interesa%20la%20Polera%20con%20manga%20de%20color%20con%20c%C3%B3digo%20POL-02" target="_blank" class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp me-1"></i>Pedir
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card card-producto h-100">
+                <img src="img/polera-manga.gif" class="card-img-top"
+                     alt="Polera de manga larga ideal para equipos y colegios">
+                <div class="card-body d-flex flex-column">
+                  <div class="badge badge-codigo align-self-start mb-2">Cod: POL-03</div>
+                  <h6 class="card-title fw-bold">Polera de manga larga</h6>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    Polera con manga larga. Ideal para equipos deportivos y colegios.
+                  </p>
+                  <p class="precio-tag mt-2">Bs. 75</p>
+                  <a href="https://wa.me/59179100015?text=Hola%20SubliArte%2C%20me%20interesa%20la%20Polera%20de%20manga%20larga%20con%20c%C3%B3digo%20POL-03" target="_blank" class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp me-1"></i>Pedir
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card card-producto h-100">
+                <img src="img/polera-blanca.gif" class="card-img-top"
+                     alt="Polera blanca de poliéster con sublimación al frente">
+                <div class="card-body d-flex flex-column">
+                  <div class="badge badge-codigo align-self-start mb-2">Cod: POL-04</div>
+                  <h6 class="card-title fw-bold">Polera Blanca</h6>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    100% poliéster. Sublimación al frente. Tallas S al XL.
+                  </p>
+                  <p class="precio-tag mt-2">Bs. 65</p>
+                  <a href="https://wa.me/59179100015?text=Hola%20SubliArte%2C%20me%20interesa%20la%20Polera%20Blanca%20con%20c%C3%B3digo%20POL-04" target="_blank" class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp me-1"></i>Pedir
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- FIN TAB POLERAS -->
+
+
+        <!-- ====================== PESTAÑA GORRAS ====================== -->
+        <div class="tab-pane fade" id="gorras">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+
+            <div class="col">
+              <div class="card card-producto h-100">
+                <img src="img/gorra-normal.gif" class="card-img-top"
+                     alt="Gorra normal diseño sublimado en todos los paneles">
+                <div class="card-body d-flex flex-column">
+                  <div class="badge badge-codigo align-self-start mb-2">Cod: GOR-01</div>
+                  <h6 class="card-title fw-bold">Gorra Normal Blanco</h6>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    Poliéster. Diseño Totalmente personalizado.
+                  </p>
+                  <p class="precio-tag mt-2">Bs. 50</p>
+                  <a href="https://wa.me/59179100015?text=Hola%20SubliArte%2C%20me%20interesa%20la%20Gorra%20Normal%20con%20c%C3%B3digo%20GOR-01" target="_blank" class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp me-1"></i>Pedir
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card card-producto h-100">
+                <img src="img/gorra-color.gif" class="card-img-top"
+                     alt="Gorra de Color sublimado y parte trasera de malla">
+                <div class="card-body d-flex flex-column">
+                  <div class="badge badge-codigo align-self-start mb-2">Cod: GOR-02</div>
+                  <h6 class="card-title fw-bold">Gorra Trucker</h6>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    Gorra de color. Diseño totalmente sublimado, malla trasera.
+                  </p>
+                  <p class="precio-tag mt-2">Bs. 45</p>
+                  <a href="https://wa.me/59179100015?text=Hola%20SubliArte%2C%20me%20interesa%20la%20Gorra%20Trucker%20con%20c%C3%B3digo%20GOR-02" target="_blank" class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp me-1"></i>Pedir
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- FIN TAB GORRAS -->
+
+
+        <!-- ====================== PESTAÑA ACCESORIOS ====================== -->
+        <div class="tab-pane fade" id="accesorios">
+          <div class="row row-cols-1 row-cols-sm-2 row-cols-md-3 row-cols-lg-4 g-4">
+
+            <div class="col">
+              <div class="card card-producto h-100">
+                <img src="img/tomatodo.gif" class="card-img-top"
+                     alt="Tomatodo de acero inoxidable de 500ml con diseño sublimado">
+                <div class="card-body d-flex flex-column">
+                  <div class="badge badge-codigo align-self-start mb-2">Cod: ACC-01</div>
+                  <h6 class="card-title fw-bold">Tomatodo Acero 500ml</h6>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    Acero inoxidable. Mantiene temperatura 12h. Diseño personalizado.
+                  </p>
+                  <p class="precio-tag mt-2">Bs. 65</p>
+                  <a href="https://wa.me/59179100015?text=Hola%20SubliArte%2C%20me%20interesa%20el%20Tomatodo%20Acero%20con%20c%C3%B3digo%20ACC-01" target="_blank" class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp me-1"></i>Pedir
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card card-producto h-100">
+                <img src="img/padmouse.gif" class="card-img-top"
+                     alt="Mousepad personalizado de 22x18cm con base antideslizante sublimado">
+                <div class="card-body d-flex flex-column">
+                  <div class="badge badge-codigo align-self-start mb-2">Cod: ACC-02</div>
+                  <h6 class="card-title fw-bold">Mousepad Personalizado</h6>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    Base antideslizante. 22x18cm. Tu foto o logo impreso.
+                  </p>
+                  <p class="precio-tag mt-2">Bs. 40</p>
+                  <a href="https://wa.me/59179100015?text=Hola%20SubliArte%2C%20me%20interesa%20el%20Mousepad%20Personalizado%20con%20c%C3%B3digo%20ACC-02" target="_blank" class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp me-1"></i>Pedir
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="col">
+              <div class="card card-producto h-100">
+                <img src="img/cojin.gif" class="card-img-top"
+                     alt="Cojín de 30x30cm con funda sublimada y relleno incluido">
+                <div class="card-body d-flex flex-column">
+                  <div class="badge badge-codigo align-self-start mb-2">Cod: ACC-03</div>
+                  <h6 class="card-title fw-bold">Cojín 30x30cm</h6>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    Funda de poliéster sublimada con relleno. Ideal para regalo.
+                  </p>
+                  <p class="precio-tag mt-2">Bs. 60</p>
+                  <a href="https://wa.me/59179100015?text=Hola%20SubliArte%2C%20me%20interesa%20el%20Coj%C3%ADn%20con%20c%C3%B3digo%20ACC-03" target="_blank" class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp me-1"></i>Pedir
+                  </a>
+                </div>
+              </div>
+            </div>
+            <div class="col">
+              <div class="card card-producto h-100">
+                <img src="img/llavero.gif" class="card-img-top"
+                     alt="Llavero con imagen totalmente  personalizada">
+                <div class="card-body d-flex flex-column">
+                  <div class="badge badge-codigo align-self-start mb-2">Cod: ACC-04</div>
+                  <h6 class="card-title fw-bold">Llavero Fotográfico</h6>
+                  <p class="card-text text-secondary small flex-grow-1">
+                    Llavero con tu foto favorita. Viene en caja para regalo.
+                  </p>
+                  <p class="precio-tag mt-2">Bs. 20</p>
+                  <a href="https://wa.me/59179100015?text=Hola%20SubliArte%2C%20me%20interesa%20el%20Llavero%20Fotogr%C3%A1fico%20con%20c%C3%B3digo%20ACC-04" target="_blank" class="btn btn-whatsapp btn-sm mt-2">
+                    <i class="bi bi-whatsapp me-1"></i>Pedir
+                  </a>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+        <!-- FIN TAB ACCESORIOS -->
+      </div>
+      <!-- FIN TAB-CONTENT -->
+
+    </div>
+  </section>
+  <!-- FIN SECCIÓN CATÁLOGO -->
+
+  <!-- ======= SECCIÓN HORARIO: Tabla de atención con Bootstrap  ======= -->
+  <section id="horario" class="py-5 bg-gris">
+    <div class="container">
+
+      <div class="text-center mb-5">
+        <h2 class="fw-bold titulo-linea">Horario de Atención</h2>
+        <p class="text-secondary mt-3">Servicio diurno de lunes a sábado en Calle Litoral, Zona Alto Lima, El Alto</p>
+      </div>
+      <!-- Centramos la tabla con col y offset de Bootstrap -->
+      <div class="row justify-content-center">
+        <!-- justify-content-center: Centra las columnas en la fila -->
+        <div class="col-12 col-md-8 col-lg-6">
+          <!-- col-12 → col-md-8 → col-lg-6: Ancho varía según pantalla -->
+          <!-- TABLE de Bootstrap: table-bordered agrega bordes a todas las celdas -->
+          <!-- table-striped: Filas alternas con fondo gris (efecto cebra) -->
+          <!-- table-hover: Resalta la fila al pasar el mouse -->
+          <table class="table table-bordered table-striped table-hover align-middle shadow-sm">
+            <!-- align-middle: Alinea verticalmente el contenido al centro -->
+            <!-- thead: Encabezado de la tabla -->
+            <thead class="tabla-horario">
+              <tr>
+                <!-- th scope="col": Encabezado de columna (accesibilidad) -->
+                <th scope="col"><i class="bi bi-calendar3 me-2"></i>Día</th>
+                <th scope="col"><i class="bi bi-sun me-2"></i>Mañana</th>
+                <th scope="col"><i class="bi bi-sunset me-2"></i>Tarde</th>
+              </tr>
+            </thead>
+            <!-- tbody: Cuerpo de la tabla con los datos -->
+            <tbody>
+              <tr>
+                <!-- th scope="row": Encabezado de fila -->
+                <th scope="row">Lunes a Viernes</th>
+                <td>08:30 – 12:30</td>
+                <td>14:30 – 19:00</td>
+              </tr>
+              <tr>
+                <th scope="row">Sábado</th>
+                <td>09:00 – 13:00</td>
+                <td>15:00 – 18:00</td>
+              </tr>
+              <tr>
+                <th scope="row">Domingo</th>
+                <!-- colspan="2": Esta celda ocupa 2 columnas -->
+                <td colspan="2" class="text-center text-danger fw-bold">
+                  <!-- text-danger: Color rojo de Bootstrap -->
+                  <i class="bi bi-x-circle me-1"></i>Cerrado
+                </td>
+              </tr>
+            </tbody>
+            <!-- tfoot: Pie de la tabla (opcional pero correcto en HTML) -->
+            <tfoot>
+              <tr class="table-light">
+                <td colspan="3" class="text-center text-secondary small">
+                  <!-- table-light: Fondo claro de Bootstrap para el pie -->
+                  <i class="bi bi-info-circle me-1"></i>
+                  Atención en C. Litoral # 345, Zona Alto Lima, El Alto
+                </td>
+              </tr>
+            </tfoot>
+          </table>
+          <!-- FIN TABLE -->
+        </div>
+      </div>
+      <!-- FIN ROW -->
+    </div>
+  </section>
+  <!-- FIN SECCIÓN HORARIO -->
+
+
+  <!-- =========SECCIÓN CONTACTO: Formulario + datos de contacto============= -->
+  <section id="contacto" class="py-5">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="fw-bold titulo-linea">Contáctanos</h2>
+        <p class="text-secondary mt-3">¿Tienes un pedido o una consulta? Escríbenos</p>
+      </div>
+      <!-- ROW con dos columnas: formulario + datos -->
+      <div class="row g-5">
+        <!-- COLUMNA IZQUIERDA: Formulario de contacto -->
+        <!-- col-12: Ancho total en móvil -->
+        <!-- col-lg-7: 7 de 12 columnas en pantallas grandes -->
+        <div class="col-12 col-lg-7">
+          <!-- card con sombra para el formulario -->
+          <div class="card border-0 shadow p-4">
+            <!-- shadow: sombra más marcada de Bootstrap (mayor que shadow-sm) -->
+            <h4 class="fw-bold mb-4 text-rojo">
+              <i class="bi bi-envelope-fill me-2"></i>Envíanos un mensaje
+            </h4>
+            <!-- FORM: Contenedor del formulario -->
+            <!-- novalidate: Desactivamos validación automática del navegador -->
+            <form action="#" method="post" novalidate>
+              <!-- ROW dentro del form: dos campos en la misma fila -->
+              <div class="row g-3">
+                <!-- Campo Nombre: ocupa 6 columnas en md+ (mitad de la fila) -->
+                <div class="col-12 col-md-6">
+                  <!-- form-label: Estilo Bootstrap para etiquetas de formulario -->
+                  <label for="nombre" class="form-label fw-bold">
+                    <i class="bi bi-person me-1"></i>Nombre completo *
+                  </label>
+                  <!-- form-control: Estilo Bootstrap para inputs, selects y textareas -->
+                  <input type="text" class="form-control" id="nombre" name="nombre"
+                         placeholder="Ej: Ana Mamani" required>
+                  <!-- required: Campo obligatorio -->
+                </div>
+                <!-- Campo Teléfono: ocupa la otra mitad -->
+                <div class="col-12 col-md-6">
+                  <label for="telefono" class="form-label fw-bold">
+                    <i class="bi bi-phone me-1"></i>WhatsApp / Teléfono *
+                  </label>
+                  <!-- type="tel": Input específico para números de teléfono -->
+                  <input type="tel" class="form-control" id="telefono" name="telefono"
+                         placeholder="Ej: 79100015" required>
+                </div>
+                <!-- Campo Email: ancho completo -->
+                <div class="col-12">
+                  <label for="email" class="form-label fw-bold">
+                    <i class="bi bi-envelope me-1"></i>Correo electrónico
+                  </label>
+                  <!-- type="email": Valida automáticamente que tenga @ -->
+                  <input type="email" class="form-control" id="email" name="email"
+                         placeholder="tucorreo@gmail.com">
+                </div>
+                <!-- Campo Select: desplegable de servicios -->
+                <div class="col-12">
+                  <label for="servicio" class="form-label fw-bold">
+                    <i class="bi bi-list-check me-1"></i>¿Qué necesitas? *
+                  </label>
+                  <!-- form-select: Estilo Bootstrap para listas desplegables -->
+                  <select class="form-select" id="servicio" name="servicio" required>
+                    <!-- option vacío como instrucción -->
+                    <option value="" selected disabled>-- Selecciona una opción --</option>
+                    <option value="tazas">Tazas sublimadas</option>
+                    <option value="poleras">Poleras y ropa</option>
+                    <option value="gorras">Gorras</option>
+                    <option value="accesorios">Tomatodos y accesorios</option>
+                    <option value="diseño">Diseño gráfico / Logo</option>
+                    <option value="vectorizado">Vectorizado de logo</option>
+                    <option value="plantillas">Venta de plantillas</option>
+                    <option value="corporativo">Pedido corporativo</option>
+                    <option value="otro">Otro</option>
+                  </select>
+                </div>
+                <!-- Campo Cantidad -->
+                <div class="col-12 col-md-6">
+                  <label for="cantidad" class="form-label fw-bold">
+                    <i class="bi bi-hash me-1"></i>Cantidad aproximada
+                  </label>
+                  <!-- type="number": Solo acepta números -->
+                  <input type="number" class="form-control" id="cantidad" name="cantidad"
+                         min="1" placeholder="Ej: 10">
+                </div>
+                <!-- Campo Fecha requerida -->
+                <div class="col-12 col-md-6">
+                  <label for="fecha" class="form-label fw-bold">
+                    <i class="bi bi-calendar-event me-1"></i>Fecha que lo necesitas
+                  </label>
+                  <!-- type="date": Muestra un calendario para elegir fecha -->
+                  <input type="date" class="form-control" id="fecha" name="fecha">
+                </div>
+                <!-- Campo Mensaje / Descripción -->
+                <div class="col-12">
+                  <label for="mensaje" class="form-label fw-bold">
+                    <i class="bi bi-chat-text me-1"></i>Descripción del pedido *
+                  </label>
+                  <!-- textarea: Área de texto de varias líneas -->
+                  <!-- rows="4": Altura de 4 filas de texto -->
+                  <textarea class="form-control" id="mensaje" name="mensaje" rows="4"
+                            placeholder="Cuéntanos: producto, cantidad, colores, si tienes logo, fecha..." required></textarea>
+                </div>
+                <!-- Checkbox de términos -->
+                <div class="col-12">
+                  <!-- form-check: Contenedor Bootstrap para checkbox y radio -->
+                  <div class="form-check">
+                    <!-- type="checkbox": Casilla de verificación -->
+                    <input class="form-check-input" type="checkbox" id="terminos" required>
+                    <!-- form-check-label: Etiqueta del checkbox -->
+                    <label class="form-check-label small text-secondary" for="terminos">
+                      Acepto que me contacten para coordinar mi pedido
+                    </label>
+                  </div>
+                </div>
+                <!-- Botón de envío -->
+                <div class="col-12">
+                  <!-- type="submit": Botón que envía el formulario -->
+                  <!-- w-100: width 100% = ocupa todo el ancho -->
+                  <button type="submit" class="btn btn-rojo w-100 py-2">
+                    <i class="bi bi-send-fill me-2"></i>Enviar Mensaje
+                  </button>
+                </div>
+              </div>
+              <!-- FIN ROW DEL FORM -->
+            </form>
+            <!-- FIN FORM -->
+          </div>
+          <!-- FIN CARD DEL FORMULARIO -->
+        </div>
+        <!-- FIN COLUMNA FORMULARIO -->
+
+
+        <!-- COLUMNA DERECHA: Datos de contacto y redes sociales -->
+        <div class="col-12 col-lg-5">
+          <h4 class="fw-bold mb-4 text-rojo">
+            <i class="bi bi-geo-alt-fill me-2"></i>Encuéntranos
+          </h4>
+          <!-- Lista de datos de contacto -->
+          <!-- list-group: Componente Bootstrap para listas estilizadas -->
+          <ul class="list-group list-group-flush mb-4">
+            <!-- list-group-item: Cada elemento de la lista -->
+            <!-- list-group-flush: Sin bordes redondeados ni laterales -->
+            <li class="list-group-item px-0 py-3 border-bottom">
+              <div class="d-flex align-items-center gap-3">
+                <!-- d-flex + align-items-center: Flexbox para alinear ícono y texto -->
+                <!-- gap-3: Espacio de 3 unidades entre hijos -->
+                <i class="bi bi-geo-alt-fill fs-4 text-rojo"></i>
+                <div>
+                  <strong class="d-block">Dirección</strong>
+                  <span class="text-secondary small">Calle Litoral, Zona Alto Lima, Ciudad de El Alto</span>
+                </div>
+              </div>
+            </li>
+            <li class="list-group-item px-0 py-3 border-bottom">
+              <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-whatsapp fs-4 text-rojo"></i>
+                <div>
+                  <strong class="d-block">WhatsApp</strong>
+                  <!-- href="tel:": En celulares llama directamente -->
+                  <a href="tel:+59176543210" class="text-secondary small text-decoration-none">
+                    +59179100015
+                  </a>
+                </div>
+              </div>
+            </li>
+            <li class="list-group-item px-0 py-3 border-bottom">
+              <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-envelope-fill fs-4 text-rojo"></i>
+                <div>
+                  <strong class="d-block">Correo electrónico</strong>
+                  <!-- href="mailto:": Abre el cliente de correo al hacer clic -->
+                  <a href="mailto:subliarte@gmail.com" class="text-secondary small text-decoration-none">
+                    subliarte@gmail.com
+                  </a>
+                </div>
+              </div>
+            </li>
+            <li class="list-group-item px-0 py-3">
+              <div class="d-flex align-items-center gap-3">
+                <i class="bi bi-clock-fill fs-4 text-rojo"></i>
+                <div>
+                  <strong class="d-block">Atención</strong>
+                  <span class="text-secondary small">Lun–Vie 8:30–19:00 · Sáb 9:00–18:00</span>
+                </div>
+              </div>
+            </li>
+          </ul>
+          <!-- FIN LIST-GROUP -->
+
+          <!-- REDES SOCIALES -->
+          <h5 class="fw-bold mb-3">Síguenos en redes</h5>
+          <!-- d-flex gap-3: Flexbox con espacio entre íconos -->
+          <div class="d-flex gap-3 flex-wrap">
+            <!-- Cada red social: enlace con ícono grande -->
+            <!-- target="_blank": Abre en nueva pestaña -->
+            <!-- rel="noopener": Seguridad al abrir en nueva pestaña -->
+            <a href="https://www.facebook.com/angeluis.mt" target="_blank" rel="noopener"
+               class="text-decoration-none d-flex flex-column align-items-center gap-1">
+              <i class="bi bi-facebook icono-red"></i>
+              <small class="text-secondary" style="font-size:0.72rem;">Facebook</small>
+            </a>
+            <a href="https://instagram.com" target="_blank" rel="noopener"
+               class="text-decoration-none d-flex flex-column align-items-center gap-1">
+              <i class="bi bi-instagram icono-red"></i>
+              <small class="text-secondary" style="font-size:0.72rem;">Instagram</small>
+            </a>
+            <a href="https://www.tiktok.com/@luisangel.mt" target="_blank" rel="noopener"
+               class="text-decoration-none d-flex flex-column align-items-center gap-1">
+              <i class="bi bi-tiktok icono-red"></i>
+              <small class="text-secondary" style="font-size:0.72rem;">TikTok</small>
+            </a>
+            <a href="https://www.youtube.com/@luisangel.mt15" target="_blank" rel="noopener"
+               class="text-decoration-none d-flex flex-column align-items-center gap-1">
+              <i class="bi bi-youtube icono-red"></i>
+              <small class="text-secondary" style="font-size:0.72rem;">YouTube</small>
+            </a>
+            <a href="https://wa.me/59179100015" target="_blank" rel="noopener"
+               class="text-decoration-none d-flex flex-column align-items-center gap-1">
+              <i class="bi bi-whatsapp icono-red"></i>
+              <small class="text-secondary" style="font-size:0.72rem;">WhatsApp</small>
+            </a>
+          </div>
+          <!-- FIN REDES SOCIALES -->
+
+          <!-- ALERT de Bootstrap: Mensaje de información destacado -->
+          <!-- alert alert-warning: Caja de alerta amarilla de Bootstrap -->
+          <!-- mt-4: margin-top 4 -->
+          <div class="alert alert-warning mt-4 small" role="alert">
+            <i class="bi bi-lightning-charge-fill me-2"></i>
+            <strong>Pedidos urgentes:</strong> Contáctanos por WhatsApp para atención inmediata.
+            Respondemos en minutos.
+          </div>
+        </div>
+        <!-- FIN COLUMNA DERECHA -->
+      </div>
+      <!-- FIN ROW CONTACTO -->
+    </div>
+  </section>
+  <!-- FIN SECCIÓN CONTACTO -->
+
+
+  <!-- ========FOOTER: Pie de página=============== -->
+  <footer class="py-5 text-white">
+    <div class="container">
+
+      <!-- ROW del footer: 3 columnas -->
+      <div class="row g-4">
+
+        <!-- COLUMNA 1: Logo y descripción -->
+        <div class="col-12 col-md-4">
+          <h5 class="fw-bold mb-3">
+            <img src="img/tu-logo.png" alt="Logo" width="30" height="30" class="me-2">SubliArte El Alto
+          </h5>
+          <p class="text-secondary small lh-lg">
+            Tu tienda de sublimación en la ciudad de El Alto, Bolivia. Personalizamos tus productos
+            con diseño de calidad profesional.
+          </p>
+        </div>
+
+        <!-- COLUMNA 2: Links rápidos -->
+        <div class="col-6 col-md-4">
+          <h6 class="fw-bold mb-3 text-warning">Links rápidos</h6>
+          <!-- list-unstyled: Quita los puntos y el margen de la lista -->
+          <ul class="list-unstyled">
+            <li class="mb-1"><a href="#inicio" class="text-secondary text-decoration-none small">→ Inicio</a></li>
+            <li class="mb-1"><a href="#nosotros" class="text-secondary text-decoration-none small">→ Nosotros</a></li>
+            <li class="mb-1"><a href="#servicios" class="text-secondary text-decoration-none small">→ Servicios</a></li>
+            <li class="mb-1"><a href="#productos" class="text-secondary text-decoration-none small">→ Catálogo</a></li>
+            <li class="mb-1"><a href="#contacto" class="text-secondary text-decoration-none small">→ Contacto</a></li>
+          </ul>
+        </div>
+
+        <!-- COLUMNA 3: Contacto rápido -->
+        <div class="col-6 col-md-4">
+          <h6 class="fw-bold mb-3 text-warning">Contacto</h6>
+          <ul class="list-unstyled">
+            <li class="text-secondary small mb-2">
+              <i class="bi bi-geo-alt me-2"></i>C. Litoral #2324, El Alto
+            </li>
+            <li class="text-secondary small mb-2">
+              <i class="bi bi-phone me-2"></i>+591 79100015
+            </li>
+            <li class="text-secondary small mb-2">
+              <i class="bi bi-envelope me-2"></i>sublimacionarte@gmail.com
+            </li>
+          </ul>
+        </div>
+      </div>
+      <!-- FIN ROW FOOTER -->
+
+      <!-- Línea divisoria: hr con estilo Bootstrap -->
+      <hr class="border-secondary my-4">
+      <!-- Derechos y créditos: d-flex para poner en fila -->
+      <div class="d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <p class="text-secondary small mb-0">
+          &copy; 2025 SubliArte La Paz. Todos los derechos reservados.
+          <!-- &copy; = símbolo de copyright © en HTML -->
+        </p>
+        <p class="text-secondary small mb-0">
+          Hecho con <i class="bi bi-heart-fill text-danger"></i> en El Alto, Bolivia
+        </p>
+      </div>
+    </div>
+  </footer>
+  <!-- FIN FOOTER -->
+
+
+  <!-- ======== CONEXION ONLINE CON BOOTSTRAP JS: Se carga AL FINAL del body  ============== -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<!--   conexion local con script de bootstrap -->
+   <script src="js/bootstrap.bundle.min.js"></script>
+
+  <!-- ======== SCRIPT: Cerrar menú hamburguesa después de hacer click en un link ============== -->
+  <script src="menu.js"></script>
+
+</body>
+<!-- FIN BODY -->
+
+</html>
+<!-- FIN DOCUMENTO HTML -->
